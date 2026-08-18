@@ -4,11 +4,7 @@
 Build a simple, presentable one-page personal site — like a digital business card. Desktop and mobile friendly, with tasteful custom motion. No boilerplate template look — this should have a distinct visual identity, not a generic "hero + card grid" layout.
 
 ## Hard constraints
-- **No third-party runtime dependencies** — i.e. nothing shipped to the browser may load from or depend on a third party. No CDN-loaded libraries (no GSAP, no Google Fonts, no icon fonts, no analytics scripts, no web fonts fetched from external hosts). Use:
-  - System font stack or a font file self-hosted in the repo (only if a custom typeface is wanted — otherwise a well-chosen system font stack is preferred over adding a font dependency).
-  - Vanilla CSS (transitions/keyframes) and vanilla JS (`IntersectionObserver`, CSS scroll-driven animation, or plain `requestAnimationFrame`) for any motion — no animation library shipped to the browser.
-  - The final shipped HTML/CSS/JS should have zero external runtime calls (no fonts.googleapis.com, no cdnjs, no third-party fetches at all).
-  - **Build-time tooling is fine and expected** (see repo requirements below) — `devDependencies` used only to lint, test, bundle, or minify are not "runtime dependencies" as long as nothing they pull in ends up executing in the visitor's browser or being fetched from a third party at runtime.
+- **No dependency on third-party hosted platforms/subscriptions** — this is the actual constraint: don't build this on or route it through services like Linktree, Notion, Carrd, Framer, etc. The site is fully owned code, in Viktor's own repo, deployed to his own domain via Netlify. Using well-established open-source libraries (npm packages, a CDN-hosted library from a reputable provider, Google Fonts, an animation library like GSAP, etc.) is totally fine — pick whatever's a good, well-maintained fit for the job rather than hand-rolling everything from scratch.
 - **Single page.** No routing, no CMS, no backend.
 - **Hosting:** static output deployable to Netlify via git-connected CI/CD (already in use). A custom domain is already owned and will be pointed at the Netlify site separately — no DNS/domain work needed from the agent.
 
